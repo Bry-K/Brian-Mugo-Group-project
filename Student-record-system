@@ -1,0 +1,62 @@
+//SCS3/150911/2025
+//SCS3/149838/2025
+//SCS3/150912/2025
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void add_student() {
+    FILE *fp = fopen("students.txt", "a");
+    char name[50], course[50];
+    int id, year;
+
+    printf("Enter ID: ");
+    scanf("%d", &id);
+    printf("Enter Name: ");
+    scanf("%s", name);
+    printf("Enter Course: ");
+    scanf("%s", course);
+    printf("Enter Year: ");
+    scanf("%d", &year);
+
+    fprintf(fp, "%d %s %s %d\n", id, name, course, year);
+    fclose(fp);
+    printf("Student added successfully!\n");
+}
+
+void view_students() {
+    FILE *fp = fopen("students.txt", "r");
+    int id, year;
+    char name[50], course[50];
+
+    printf("\nID\tName\tCourse\tYear\n");
+    printf("---------------------------------\n");
+    while (fscanf(fp, "%d %s %s %d", &id, name, course, &year) != EOF) {
+        printf("%d\t%s\t%s\t%d\n", id, name, course, year);
+    }
+    fclose(fp);
+}
+
+void main_menu() {
+    int choice;
+    do {
+        printf("\n===== Student Record Management =====\n");
+        printf("1. Add New Student\n");
+        printf("2. View All Students\n");
+        printf("3. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1: add_student(); break;
+            case 2: view_students(); break;
+            case 3: printf("Exiting...\n"); break;
+            default: printf("Invalid choice!\n");
+        }
+    } while(choice != 3);
+}
+
+int main() {
+    main_menu();
+    return 0;
+}
